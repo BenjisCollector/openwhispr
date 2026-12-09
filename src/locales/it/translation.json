@@ -55,6 +55,10 @@
         "title": "Identifica ed etichetta i partecipanti",
         "description": "Se disattivato, le trascrizioni mostrano \"Tu\" e \"Altri\""
       },
+      "transcriptPanel": {
+        "title": "Scheda trascrizione dal vivo",
+        "description": "Mostra una scheda sul bordo dello schermo durante le registrazioni che apre la trascrizione dal vivo"
+      },
       "micChannel": {
         "title": "Canale del microfono",
         "description": "L’ingresso dell’interfaccia audio a cui è collegato il microfono. Scegli Ingresso 2 se Registrazione note non sente nulla da un microfono sul secondo ingresso.",

@@ -7,6 +7,8 @@ const TAB_SIZE = { width: 36, height: 120 };
 const PANEL_WIDTH = 400;
 const PANEL_MAX_HEIGHT = 720;
 const EDGE_MARGIN = 24;
+// ponytail: polls the cursor; switch to a display/cursor event if Electron ever exposes one.
+const FOLLOW_CURSOR_MS = 1000;
 
 /**
  * Bounds of the transcript window on the right edge of `workArea`: just the
@@ -39,6 +41,7 @@ class MeetingTranscriptPanel {
     this.snapshot = null;
     this.expanded = false;
     this.displayId = null;
+    this.followTimer = null;
   }
 
   publish(event, snapshot) {
@@ -68,7 +71,19 @@ class MeetingTranscriptPanel {
     return true;
   }
 
+  // Like the meeting prompt (#3707): the tab sits on the display under the cursor,
+  // and moves with it while collapsed. An open panel stays where it is.
+  _followCursor() {
+    if (!this.window || this.window.isDestroyed() || this.expanded) return;
+    const id = screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).id;
+    if (id === this.displayId) return;
+    this.displayId = id;
+    this.window.setBounds(meetingTranscriptPanelBounds(this._workArea(), false));
+  }
+
   close() {
+    clearInterval(this.followTimer);
+    this.followTimer = null;
     this.snapshot = null;
     this.expanded = false;
     const win = this.window;
@@ -84,14 +99,17 @@ class MeetingTranscriptPanel {
 
   _open() {
     this.expanded = false;
-    this.displayId = screen.getPrimaryDisplay().id;
+    this.displayId = screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).id;
     const win = new BrowserWindow({
       ...NOTIFICATION_WINDOW_CONFIG,
       ...meetingTranscriptPanelBounds(this._workArea(), false),
     });
     this.window = win;
     win.on("closed", () => {
-      if (this.window === win) this.window = null;
+      if (this.window !== win) return;
+      this.window = null;
+      clearInterval(this.followTimer);
+      this.followTimer = null;
     });
     // Like the meeting prompt: keep the transcript out of screen shares.
     win.setContentProtection(true);
@@ -99,6 +117,8 @@ class MeetingTranscriptPanel {
     win.once("ready-to-show", () => {
       if (this.window === win) win.showInactive();
     });
+    clearInterval(this.followTimer);
+    this.followTimer = setInterval(() => this._followCursor(), FOLLOW_CURSOR_MS);
     this.windowManager
       .loadWindowContent(win, false, { "meeting-transcript-panel": "true" })
       .catch((error) => {

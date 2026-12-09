@@ -55,6 +55,10 @@
         "title": "Identify and label speakers",
         "description": "When off, transcripts show \"You\" and \"Others\""
       },
+      "transcriptPanel": {
+        "title": "Live transcript tab",
+        "description": "Show a tab on the screen edge during recordings that slides out the live transcript"
+      },
       "micChannel": {
         "title": "Microphone channel",
         "description": "The input your microphone is plugged into on an audio interface. Pick Input 2 if Note Recording hears nothing from a mic on the interface's second input.",

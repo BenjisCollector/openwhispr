@@ -55,6 +55,10 @@
         "title": "Sprecher erkennen und beschriften",
         "description": "Wenn deaktiviert, zeigen Transkripte „Du“ und „Andere“"
       },
+      "transcriptPanel": {
+        "title": "Live-Transkript-Tab",
+        "description": "Zeigt während Aufnahmen einen Tab am Bildschirmrand, der das Live-Transkript ausklappt"
+      },
       "micChannel": {
         "title": "Mikrofonkanal",
         "description": "Der Eingang des Audio-Interfaces, an dem Ihr Mikrofon angeschlossen ist. Wählen Sie Eingang 2, wenn die Notizaufnahme von einem Mikrofon am zweiten Eingang nichts hört.",

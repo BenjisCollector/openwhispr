@@ -49,6 +49,25 @@ export function MeetingSpeakerDetectionRow() {
   );
 }
 
+function MeetingTranscriptPanelRow() {
+  const { t } = useTranslation();
+  const enabled = useSettingsStore((s) => s.meetingTranscriptPanelEnabled);
+  const setEnabled = useSettingsStore((s) => s.setMeetingTranscriptPanelEnabled);
+
+  return (
+    <SettingsRow
+      label={t("settings.meeting.transcriptPanel.title")}
+      description={t("settings.meeting.transcriptPanel.description")}
+    >
+      <Toggle
+        ariaLabel={t("settings.meeting.transcriptPanel.title")}
+        checked={enabled}
+        onChange={setEnabled}
+      />
+    </SettingsRow>
+  );
+}
+
 function MeetingEchoCancellationRow() {
   const { t } = useTranslation();
   const meetingAecEnabled = useSettingsStore((s) => s.meetingAecEnabled);
@@ -330,6 +349,7 @@ export function MeetingTranscriptionPanel() {
         />
       )}
       <MeetingSpeakerDetectionRow />
+      <MeetingTranscriptPanelRow />
       <MeetingMicChannelRow />
       <MeetingEchoCancellationRow />
     </div>

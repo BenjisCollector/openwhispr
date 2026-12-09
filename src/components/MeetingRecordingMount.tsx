@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, type ReactElement } from "react";
 import { useMeetingModelRecovery } from "../stores/meetingModelRecovery";
+import { useSettingsStore } from "../stores/settingsStore";
 import { useTranslation } from "react-i18next";
 import { useToast } from "./ui/useToast";
 import {
@@ -117,7 +118,7 @@ export default function MeetingRecordingMount(): ReactElement | null {
     let published = false;
     let last: unknown[] = [];
     const sync = (state: ReturnType<typeof useMeetingRecordingStore.getState>) => {
-      if (!state.isRecording) {
+      if (!state.isRecording || !useSettingsStore.getState().meetingTranscriptPanelEnabled) {
         if (published) {
           published = false;
           last = [];
@@ -142,8 +143,15 @@ export default function MeetingRecordingMount(): ReactElement | null {
     };
     sync(useMeetingRecordingStore.getState());
     const unsubscribe = useMeetingRecordingStore.subscribe(sync);
+    // Toggling the setting mid-recording shows or hides the tab right away.
+    const unsubscribeSetting = useSettingsStore.subscribe((s, prev) => {
+      if (s.meetingTranscriptPanelEnabled === prev.meetingTranscriptPanelEnabled) return;
+      last = [];
+      sync(useMeetingRecordingStore.getState());
+    });
     return () => {
       unsubscribe();
+      unsubscribeSetting();
       scheduler.cancel();
       if (published) publish(null);
     };

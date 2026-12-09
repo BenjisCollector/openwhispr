@@ -55,6 +55,10 @@
         "title": "Identificar e rotular participantes",
         "description": "Quando desativado, as transcrições mostram \"Você\" e \"Outros\""
       },
+      "transcriptPanel": {
+        "title": "Aba de transcrição ao vivo",
+        "description": "Mostra uma aba na borda da tela durante as gravações que abre a transcrição ao vivo"
+      },
       "micChannel": {
         "title": "Canal do microfone",
         "description": "A entrada da interface de áudio onde seu microfone está conectado. Escolha Entrada 2 se a Gravação de notas não ouvir nada de um microfone na segunda entrada.",

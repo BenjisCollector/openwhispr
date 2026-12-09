@@ -55,6 +55,10 @@
         "title": "Identifier et étiqueter les intervenants",
         "description": "Lorsque désactivé, les transcriptions affichent « Vous » et « Autres »"
       },
+      "transcriptPanel": {
+        "title": "Onglet de transcription en direct",
+        "description": "Affiche un onglet sur le bord de l'écran pendant les enregistrements qui déploie la transcription en direct"
+      },
       "micChannel": {
         "title": "Canal du microphone",
         "description": "L’entrée de l’interface audio sur laquelle votre microphone est branché. Choisissez Entrée 2 si l’enregistrement de notes n’entend rien d’un microphone branché sur la deuxième entrée.",

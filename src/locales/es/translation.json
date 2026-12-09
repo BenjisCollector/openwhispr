@@ -55,6 +55,10 @@
         "title": "Identificar y etiquetar participantes",
         "description": "Cuando está desactivado, las transcripciones muestran \"Tú\" y \"Otros\""
       },
+      "transcriptPanel": {
+        "title": "Pestaña de transcripción en vivo",
+        "description": "Muestra una pestaña en el borde de la pantalla durante las grabaciones que despliega la transcripción en vivo"
+      },
       "micChannel": {
         "title": "Canal del micrófono",
         "description": "La entrada de la interfaz de audio a la que está conectado tu micrófono. Elige Entrada 2 si la grabación de notas no oye nada de un micrófono conectado a la segunda entrada.",
