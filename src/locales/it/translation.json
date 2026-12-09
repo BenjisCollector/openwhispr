@@ -7504,5 +7504,12 @@
     "unavailable": "Non è stato possibile verificare il link. Riprova o svuota il campo per continuare.",
     "privacy": "I link dei creator non sono disponibili con le impostazioni di tracciamento attuali. Svuota il campo per continuare.",
     "review": "Il tuo link è stato salvato per la verifica."
+  },
+  "meetingTranscriptPanel": {
+    "title": "Trascrizione dal vivo",
+    "open": "Mostra trascrizione dal vivo",
+    "close": "Nascondi trascrizione dal vivo",
+    "copyAll": "Copia tutto",
+    "copyRecent": "Copia ultimi 2 min"
   }
 }

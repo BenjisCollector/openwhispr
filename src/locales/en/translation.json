@@ -7480,5 +7480,12 @@
     "unavailable": "We couldn’t check your link. Try again, or clear the field to continue.",
     "privacy": "Creator links are unavailable with your current tracking settings. Clear the field to continue.",
     "review": "Your referral is saved for review."
+  },
+  "meetingTranscriptPanel": {
+    "title": "Live transcript",
+    "open": "Show live transcript",
+    "close": "Hide live transcript",
+    "copyAll": "Copy all",
+    "copyRecent": "Copy last 2 min"
   }
 }

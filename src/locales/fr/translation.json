@@ -7510,5 +7510,12 @@
     "unavailable": "Impossible de vérifier votre lien. Réessayez ou videz le champ pour continuer.",
     "privacy": "Les liens de créateurs ne sont pas disponibles avec vos paramètres de suivi actuels. Videz le champ pour continuer.",
     "review": "Votre lien a été enregistré pour vérification."
+  },
+  "meetingTranscriptPanel": {
+    "title": "Transcription en direct",
+    "open": "Afficher la transcription en direct",
+    "close": "Masquer la transcription en direct",
+    "copyAll": "Tout copier",
+    "copyRecent": "Copier les 2 dernières min"
   }
 }

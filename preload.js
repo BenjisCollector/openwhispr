@@ -1771,6 +1771,15 @@ contextBridge.exposeInMainWorld("electronAPI", {
   ),
   getMeetingNotificationData: () => ipcRenderer.invoke("get-meeting-notification-data"),
   meetingNotificationReady: () => ipcRenderer.invoke("meeting-notification-ready"),
+  publishMeetingTranscriptPanel: (snapshot) =>
+    ipcRenderer.send("meeting-transcript-panel-publish", snapshot),
+  getMeetingTranscriptPanel: () => ipcRenderer.invoke("meeting-transcript-panel-get"),
+  setMeetingTranscriptPanelExpanded: (expanded) =>
+    ipcRenderer.invoke("meeting-transcript-panel-set-expanded", expanded),
+  onMeetingTranscriptPanelUpdate: registerListener(
+    "meeting-transcript-panel-update",
+    (callback) => (_event, snapshot) => callback(snapshot)
+  ),
   meetingNotificationRespond: (detectionId, action, options) =>
     ipcRenderer.invoke("meeting-notification-respond", detectionId, action, options),
   confirmMeetingNoteNavigation: (navigationId, status) =>

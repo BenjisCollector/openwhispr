@@ -2920,6 +2920,20 @@ class IPCHandlers {
       this.windowManager.permissionGuide.startDrag(event, target)
     );
 
+    // The live meeting transcript tab; each checks that it is the sender.
+    ipcMain.on("meeting-transcript-panel-publish", (event, snapshot) =>
+      this.windowManager.meetingTranscriptPanel?.publish(event, snapshot)
+    );
+    ipcMain.handle(
+      "meeting-transcript-panel-get",
+      (event) => this.windowManager.meetingTranscriptPanel?.getSnapshot(event) ?? null
+    );
+    ipcMain.handle(
+      "meeting-transcript-panel-set-expanded",
+      (event, expanded) =>
+        this.windowManager.meetingTranscriptPanel?.setExpanded(event, expanded) ?? false
+    );
+
     // The agent window's own channels; each checks that it is the sender.
     ipcMain.on("agent-window-ready", (event) => this.windowManager.agentWindow?.markReady(event));
     ipcMain.on("agent-window-drag", (event, dragging) =>

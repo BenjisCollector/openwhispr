@@ -213,6 +213,21 @@ export interface MeetingDetectionApp {
   name: string;
 }
 
+export interface MeetingTranscriptPanelLine {
+  id: string;
+  speaker: string;
+  text: string;
+  /** Wall-clock capture time (ms); absent on lines without one. */
+  timestamp?: number;
+}
+
+/** What the live transcript tab shows; the control panel publishes it while a Note Recording runs. */
+export interface MeetingTranscriptPanelSnapshot {
+  lines: MeetingTranscriptPanelLine[];
+  /** Speech still being transcribed, not yet a line. */
+  partial: string;
+}
+
 export interface MeetingNotificationData {
   detectionId: string;
   source: string;
@@ -4579,6 +4594,12 @@ declare global {
       ) => () => void;
       getMeetingNotificationData?: () => Promise<MeetingNotificationData | null>;
       meetingNotificationReady?: () => Promise<void>;
+      publishMeetingTranscriptPanel?: (snapshot: MeetingTranscriptPanelSnapshot | null) => void;
+      getMeetingTranscriptPanel?: () => Promise<MeetingTranscriptPanelSnapshot | null>;
+      setMeetingTranscriptPanelExpanded?: (expanded: boolean) => Promise<boolean>;
+      onMeetingTranscriptPanelUpdate?: (
+        callback: (snapshot: MeetingTranscriptPanelSnapshot) => void
+      ) => () => void;
       meetingNotificationRespond?: (
         detectionId: string,
         action: string,

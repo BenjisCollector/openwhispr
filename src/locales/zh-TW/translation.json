@@ -7480,5 +7480,12 @@
     "unavailable": "無法檢查此連結。請重試，或清空輸入欄以繼續。",
     "privacy": "目前的追蹤設定不支援創作者連結。請清空輸入欄以繼續。",
     "review": "您的連結已儲存，等待審核。"
+  },
+  "meetingTranscriptPanel": {
+    "title": "即時逐字稿",
+    "open": "顯示即時逐字稿",
+    "close": "隱藏即時逐字稿",
+    "copyAll": "全部複製",
+    "copyRecent": "複製最近 2 分鐘"
   }
 }

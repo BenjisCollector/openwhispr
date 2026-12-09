@@ -7480,5 +7480,12 @@
     "unavailable": "无法检查此链接。请重试，或清空输入框以继续。",
     "privacy": "当前跟踪设置不支持创作者链接。请清空输入框以继续。",
     "review": "您的链接已保存，等待审核。"
+  },
+  "meetingTranscriptPanel": {
+    "title": "实时转录",
+    "open": "显示实时转录",
+    "close": "隐藏实时转录",
+    "copyAll": "全部复制",
+    "copyRecent": "复制最近 2 分钟"
   }
 }

@@ -24,6 +24,8 @@ import {
 import { providerErrorActions } from "../utils/describeProviderError";
 import { requestSignIn } from "../utils/requestSignIn";
 import type { MeetingStopReason } from "../types/electron";
+import { createLatestValueScheduler } from "../utils/latestValueScheduler";
+import { buildMeetingTranscriptPanelSnapshot } from "../utils/meetingTranscriptPanel";
 
 const MeetingModelRecoveryDialog = lazy(() =>
   import("./notes/MeetingModelRecoveryDialog").then((module) => ({
@@ -106,6 +108,46 @@ export default function MeetingRecordingMount(): ReactElement | null {
   useEffect(() => {
     primeMeetingWorklet();
   }, []);
+
+  // Mirror the live transcript to the right-edge transcript tab while recording.
+  useEffect(() => {
+    const publish = window.electronAPI?.publishMeetingTranscriptPanel;
+    if (!publish) return;
+    const scheduler = createLatestValueScheduler(publish, 250);
+    let published = false;
+    let last: unknown[] = [];
+    const sync = (state: ReturnType<typeof useMeetingRecordingStore.getState>) => {
+      if (!state.isRecording) {
+        if (published) {
+          published = false;
+          last = [];
+          scheduler.cancel();
+          publish(null);
+        }
+        return;
+      }
+      // The store also updates on every mic level frame; only text changes matter here.
+      const next = [state.segments, state.micPartial, state.systemPartial];
+      if (published && next.every((value, i) => value === last[i])) return;
+      published = true;
+      last = next;
+      scheduler.push(
+        buildMeetingTranscriptPanelSnapshot(
+          state.segments,
+          state.micPartial,
+          state.systemPartial,
+          t
+        )
+      );
+    };
+    sync(useMeetingRecordingStore.getState());
+    const unsubscribe = useMeetingRecordingStore.subscribe(sync);
+    return () => {
+      unsubscribe();
+      scheduler.cancel();
+      if (published) publish(null);
+    };
+  }, [t]);
 
   useEffect(() => {
     // Main stops a recording when its meeting ends, and when a start for

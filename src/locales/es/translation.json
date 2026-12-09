@@ -7504,5 +7504,12 @@
     "unavailable": "No pudimos comprobar tu enlace. Inténtalo de nuevo o borra el campo para continuar.",
     "privacy": "Los enlaces de creadores no están disponibles con tus ajustes de seguimiento actuales. Borra el campo para continuar.",
     "review": "Tu enlace se ha guardado para su revisión."
+  },
+  "meetingTranscriptPanel": {
+    "title": "Transcripción en directo",
+    "open": "Mostrar transcripción en directo",
+    "close": "Ocultar transcripción en directo",
+    "copyAll": "Copiar todo",
+    "copyRecent": "Copiar últimos 2 min"
   }
 }

@@ -7510,5 +7510,12 @@
     "unavailable": "Não foi possível verificar seu link. Tente novamente ou limpe o campo para continuar.",
     "privacy": "Os links de criadores não estão disponíveis com suas configurações de rastreamento atuais. Limpe o campo para continuar.",
     "review": "Seu link foi salvo para análise."
+  },
+  "meetingTranscriptPanel": {
+    "title": "Transcrição ao vivo",
+    "open": "Mostrar transcrição ao vivo",
+    "close": "Ocultar transcrição ao vivo",
+    "copyAll": "Copiar tudo",
+    "copyRecent": "Copiar últimos 2 min"
   }
 }

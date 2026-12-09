@@ -7480,5 +7480,12 @@
     "unavailable": "Dein Link konnte nicht geprüft werden. Versuche es erneut oder leere das Feld, um fortzufahren.",
     "privacy": "Creator-Links sind mit deinen aktuellen Tracking-Einstellungen nicht verfügbar. Leere das Feld, um fortzufahren.",
     "review": "Dein Link ist zur Prüfung gespeichert."
+  },
+  "meetingTranscriptPanel": {
+    "title": "Live-Transkript",
+    "open": "Live-Transkript anzeigen",
+    "close": "Live-Transkript ausblenden",
+    "copyAll": "Alles kopieren",
+    "copyRecent": "Letzte 2 Min. kopieren"
   }
 }
