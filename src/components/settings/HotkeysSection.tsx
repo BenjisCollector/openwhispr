@@ -160,6 +160,44 @@ function HotkeysControls({ active, linuxPttAvailable, showAlertDialog }: Props) 
     linuxInputAccessDenied,
   } = useHotkeyModeInfo("settings", dictationKey);
   const [effectiveDefaultHotkey, setEffectiveDefaultHotkey] = useState<string | null>(null);
+  // Main owns this one (it is registered only while a transcript is held), so it
+  // lives here rather than in the settings store.
+  const isMac = getCachedPlatform() === "darwin";
+  const [heldTranscriptKey, setHeldTranscriptKey] = useState("");
+  useEffect(() => {
+    if (!active || !isMac) return;
+    let current = true;
+    window.electronAPI
+      ?.getPasteHeldTranscriptKey?.()
+      .then((key) => current && key && setHeldTranscriptKey(key))
+      .catch(() => {});
+    return () => {
+      current = false;
+    };
+  }, [active, isMac]);
+  const commitHeldTranscriptKey = async (key: string) => {
+    const result = await window.electronAPI?.updatePasteHeldTranscriptHotkey?.(key);
+    if (!result?.success) {
+      showAlertDialog({
+        title: t("hooks.hotkeyRegistration.titles.notRegistered"),
+        description: t("hooks.hotkeyRegistration.errors.failedToRegister"),
+      });
+      return false;
+    }
+    setHeldTranscriptKey((await window.electronAPI?.getPasteHeldTranscriptKey?.()) || key);
+    return true;
+  };
+  const validateHeldTranscriptHotkey = (hotkey: string) =>
+    validateHotkeyForSlot(
+      hotkey,
+      {
+        "settingsPage.general.hotkey.title": dictationKey,
+        "settingsPage.general.meetingHotkey.title": meetingKey,
+        "settingsPage.general.voiceAgentHotkey.title": voiceAgentKey,
+        "settingsPage.general.translationHotkey.title": translationKey,
+      },
+      t
+    );
 
   useEffect(() => {
     if (!active) return;
@@ -299,6 +337,28 @@ function HotkeysControls({ active, linuxPttAvailable, showAlertDialog }: Props) 
                 validate={validateVoiceAgentHotkey}
                 disabled={isAgentHotkeyCommitting}
                 maxHotkeys={isUsingNativeShortcut ? 1 : undefined}
+              />
+            </SettingsPanelRow>
+          </SettingsPanel>
+        </div>
+      )}
+
+      {/* Held transcript hotkey (macOS: Finder has no text field to paste into) */}
+      {isMac && (
+        <div>
+          <SectionHeader
+            title={t("settingsPage.general.heldTranscriptHotkey.title")}
+            description={t("settingsPage.general.heldTranscriptHotkey.description")}
+          />
+          <SettingsPanel>
+            <SettingsPanelRow>
+              <HotkeyListInput
+                ariaLabel={t("settingsPage.general.heldTranscriptHotkey.title")}
+                value={heldTranscriptKey}
+                onChange={commitHeldTranscriptKey}
+                onClear={() => commitHeldTranscriptKey("")}
+                validate={validateHeldTranscriptHotkey}
+                maxHotkeys={1}
               />
             </SettingsPanelRow>
           </SettingsPanel>

@@ -5319,6 +5319,7 @@ class AudioManager {
       return {
         pasted: result?.pasted === true,
         ...(result?.reason ? { reason: result.reason } : {}),
+        ...(result?.heldShortcut ? { heldShortcut: result.heldShortcut } : {}),
       };
     } catch (error) {
       const message =

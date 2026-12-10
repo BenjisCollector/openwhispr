@@ -22,6 +22,7 @@ import {
   dismissPastePermissionNotice,
 } from "../utils/permissions";
 import { getCachedPlatform } from "../utils/platform";
+import { formatHotkeyLabel } from "../utils/hotkeys";
 import { UPGRADE_PROMPT_TARGET } from "../helpers/settingsTargets.js";
 import { needsSttConfigBeforeStart } from "../helpers/sttConfigPolicy";
 import { FOURIER_PREFERENCE_PREFIX } from "../helpers/fourierPilotSelection";
@@ -1241,6 +1242,17 @@ export const useAudioRecording = (toast, options = {}) => {
                 transcript: result.text,
                 code: "ACCESSIBILITY_PERMISSION_REQUIRED",
                 clipboardFallback: true,
+              });
+            } else if (pasteOutcome.reason === "no-text-target") {
+              // Nothing took the text (Finder); main holds it off the clipboard.
+              toast({
+                title: t("hooks.audioRecording.heldTranscript.title"),
+                description: pasteOutcome.heldShortcut
+                  ? t("hooks.audioRecording.heldTranscript.description", {
+                      shortcut: formatHotkeyLabel(pasteOutcome.heldShortcut),
+                    })
+                  : t("hooks.audioRecording.heldTranscript.descriptionNoShortcut"),
+                variant: "default",
               });
             } else if (pasteOutcome.reason === "modifiers-held") {
               await reportHeldBackPaste(

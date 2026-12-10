@@ -40,6 +40,27 @@ func reportPosted(typed: Bool) {
     fflush(stdout)
 }
 
+// `--require-text-target`: Finder turns a pasted transcript into a file, so when Finder
+// is in front and its focused element is not a text field (rename, search, Go to
+// Folder), nothing is posted and the pasteboard is never touched. Prints
+// PASTE_NO_TARGET. Finder only: elsewhere an unreadable or odd AX role (Chromium,
+// terminals, spreadsheets) still accepts ⌘V, so a wider check would drop real pastes.
+let textRoles: Set<String> = ["AXTextField", "AXTextArea", "AXComboBox"]
+if !copyMode, CommandLine.arguments.contains("--require-text-target"), AXIsProcessTrusted(),
+   let front = NSWorkspace.shared.frontmostApplication, front.bundleIdentifier == "com.apple.finder" {
+    var focused: AnyObject?
+    var role: AnyObject?
+    let app = AXUIElementCreateApplication(front.processIdentifier)
+    if AXUIElementCopyAttributeValue(app, kAXFocusedUIElementAttribute as CFString, &focused) == .success,
+       let element = focused, CFGetTypeID(element) == AXUIElementGetTypeID() {
+        AXUIElementCopyAttributeValue(element as! AXUIElement, kAXRoleAttribute as CFString, &role)
+    }
+    if !textRoles.contains(role as? String ?? "") {
+        print("PASTE_NO_TARGET")
+        exit(0)
+    }
+}
+
 // Chromium browsers drop a synthetic ⌘V's insert at random, in waves (Chrome 155:
 // the paste and beforeinput events fire with the right text, nothing is inserted,
 // focus never moves), with this helper and the osascript fallback alike. Typing

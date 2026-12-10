@@ -1173,6 +1173,11 @@
         "title": "Transcripción no pegada",
         "wlCopyMissing": "En este escritorio, las apps de Wayland solo pueden leer el texto pegado a través de wl-copy. Instala wl-clipboard para pegar tus dictados.",
         "wlCopyFailed": "wl-copy no pudo copiar el texto para las apps de Wayland, así que no se pegó. Pulsa Reintentar para volver a intentarlo."
+      },
+      "heldTranscript": {
+        "title": "Transcripción retenida",
+        "description": "No hay campo de texto donde pegar. Pulsa {{shortcut}} en un campo de texto para pegarla.",
+        "descriptionNoShortcut": "No hay campo de texto donde pegar. La transcripción no se pegó."
       }
     },
     "clipboard": {
@@ -2307,6 +2312,10 @@
         "policyChanged": "La política de actualizaciones cambió. Vuelve a buscar actualizaciones.",
         "managedBadge": "Administrado",
         "stagedBeforePolicy": "Se preparó una actualización antes de que se aplicara esta política y puede instalarse al cerrar la aplicación. Contacta con TI antes de cerrar o reiniciar."
+      },
+      "heldTranscriptHotkey": {
+        "title": "Pegar transcripción retenida",
+        "description": "Cuando nada puede recibir una transcripción (Finder sin campo de texto), se guarda en memoria en lugar del portapapeles. Este atajo la pega y solo funciona mientras haya una retenida."
       },
       "translationHotkey": {
         "title": "Atajo de Traducción",

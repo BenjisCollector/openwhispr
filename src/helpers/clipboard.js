@@ -46,6 +46,7 @@ const FAST_PASTE_TIMEOUT_MS = 3000;
 // pasteSessionType in resources/macos-fast-paste.swift.
 const PASTE_SESSION_TYPE = "com.openwhispr.paste-session";
 const PASTE_POSTED = /^PASTE_POSTED( typed)?$/m;
+const PASTE_NO_TARGET = /^PASTE_NO_TARGET$/m;
 const PASTE_READ_VERDICT = /^PASTE_(?:READ \d+|NOT_READ|REPLACED|TYPED)$/m;
 
 const RESTORE_DELAYS = {
@@ -1286,10 +1287,12 @@ class ClipboardManager {
           return reject(error);
         }
         const pasteProcess = useFastPaste
-          ? spawn(
-              fastPasteBinary,
-              session ? ["--await-read", String(PASTE_READ_BUDGET_MS), "--session", session] : []
-            )
+          ? spawn(fastPasteBinary, [
+              ...(session
+                ? ["--await-read", String(PASTE_READ_BUDGET_MS), "--session", session]
+                : []),
+              "--require-text-target",
+            ])
           : spawn("osascript", [
               "-e",
               'tell application "System Events" to key code 9 using command down',
@@ -1356,7 +1359,21 @@ class ClipboardManager {
 
           if (code !== 0 && options.isCancelled?.()) return reject(pasteCancelledError());
 
-          if (code === 0) {
+          if (code === 0 && PASTE_NO_TARGET.test(output)) {
+            // Finder with no text field in focus: nothing was posted, and a paste
+            // session never touched the pasteboard. The caller holds the transcript.
+            resolve({
+              pasted: false,
+              reason: "no-text-target",
+              restoreComplete:
+                originalClipboard != null && !session
+                  ? this._restoreClipboardAfterDelay(originalClipboard, {
+                      delayMs: 0,
+                      expectedText: text,
+                    })
+                  : Promise.resolve(),
+            });
+          } else if (code === 0) {
             this.safeLog(`Text pasted successfully via ${useFastPaste ? "CGEvent" : "osascript"}`);
             if (originalClipboard != null) {
               resolve({

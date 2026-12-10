@@ -1253,6 +1253,9 @@ contextBridge.exposeInMainWorld("electronAPI", {
   getVoiceAgentKey: () => ipcRenderer.invoke("get-voice-agent-key"),
   updateTranslationHotkey: (hotkey) => ipcRenderer.invoke("update-translation-hotkey", hotkey),
   getTranslationKey: () => ipcRenderer.invoke("get-translation-key"),
+  updatePasteHeldTranscriptHotkey: (hotkey) =>
+    ipcRenderer.invoke("update-paste-held-transcript-hotkey", hotkey),
+  getPasteHeldTranscriptKey: () => ipcRenderer.invoke("get-paste-held-transcript-key"),
   onPreviewText: registerListener("preview-text", (callback) => (_event, text) => callback(text)),
   onPreviewAppend: registerListener(
     "preview-append",

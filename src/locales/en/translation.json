@@ -1173,6 +1173,11 @@
         "title": "Transcription not pasted",
         "wlCopyMissing": "On this desktop, Wayland apps can only read pasted text through wl-copy. Install wl-clipboard to paste your dictations.",
         "wlCopyFailed": "wl-copy couldn't copy the text for Wayland apps, so it wasn't pasted. Press Retry to try again."
+      },
+      "heldTranscript": {
+        "title": "Transcript held",
+        "description": "No text field to paste into. Press {{shortcut}} in a text field to paste it.",
+        "descriptionNoShortcut": "No text field to paste into. The transcript was not pasted."
       }
     },
     "clipboard": {
@@ -3027,6 +3032,10 @@
         "policyChanged": "Update policy changed. Check for updates again.",
         "managedBadge": "Managed",
         "stagedBeforePolicy": "An update was staged before this policy applied and may install when the app quits. Contact IT before quitting or restarting."
+      },
+      "heldTranscriptHotkey": {
+        "title": "Paste Held Transcript",
+        "description": "When nothing can take a transcript (Finder with no text field), it is kept in memory instead of the clipboard. This shortcut pastes it, and only works while one is held."
       },
       "translationHotkey": {
         "title": "Translation Hotkey",

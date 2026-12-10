@@ -1173,6 +1173,11 @@
         "title": "轉錄內容未貼上",
         "wlCopyMissing": "在此桌面上，Wayland 應用程式只能透過 wl-copy 讀取貼上的文字。請安裝 wl-clipboard 以貼上聽寫內容。",
         "wlCopyFailed": "wl-copy 無法為 Wayland 應用程式複製文字，因此未貼上。點按「重試」再試一次。"
+      },
+      "heldTranscript": {
+        "title": "轉錄已暫存",
+        "description": "沒有可貼上的文字欄位。在文字欄位中按 {{shortcut}} 即可貼上。",
+        "descriptionNoShortcut": "沒有可貼上的文字欄位。轉錄未貼上。"
       }
     },
     "clipboard": {
@@ -2255,6 +2260,10 @@
         "policyChanged": "更新原則已變更。請再次檢查更新。",
         "managedBadge": "受管理",
         "stagedBeforePolicy": "在此原則生效前已有更新準備就緒，可能會在結束應用程式時安裝。結束或重新啟動前請聯絡 IT 部門。"
+      },
+      "heldTranscriptHotkey": {
+        "title": "貼上暫存的轉錄",
+        "description": "當沒有地方可以接收轉錄（例如沒有文字欄位的 Finder）時，轉錄會保存在記憶體中，而不是剪貼簿。此快速鍵用於貼上它，僅在有暫存轉錄時有效。"
       },
       "translationHotkey": {
         "title": "翻譯快捷鍵",

@@ -1173,6 +1173,11 @@
         "title": "Transcription non collée",
         "wlCopyMissing": "Sur ce bureau, les applications Wayland ne peuvent lire le texte collé que via wl-copy. Installez wl-clipboard pour coller vos dictées.",
         "wlCopyFailed": "wl-copy n'a pas pu copier le texte pour les applications Wayland, il n'a donc pas été collé. Appuyez sur Réessayer pour recommencer."
+      },
+      "heldTranscript": {
+        "title": "Transcription en attente",
+        "description": "Aucun champ de texte où coller. Appuyez sur {{shortcut}} dans un champ de texte pour la coller.",
+        "descriptionNoShortcut": "Aucun champ de texte où coller. La transcription n'a pas été collée."
       }
     },
     "clipboard": {
@@ -3033,6 +3038,10 @@
         "policyChanged": "La politique de mise à jour a changé. Recherchez à nouveau les mises à jour.",
         "managedBadge": "Géré",
         "stagedBeforePolicy": "Une mise à jour a été préparée avant l’application de cette politique et peut s’installer à la fermeture de l’application. Contactez le service informatique avant de quitter ou de redémarrer."
+      },
+      "heldTranscriptHotkey": {
+        "title": "Coller la transcription en attente",
+        "description": "Quand rien ne peut recevoir une transcription (Finder sans champ de texte), elle est gardée en mémoire au lieu du presse-papiers. Ce raccourci la colle et ne fonctionne que tant qu'une transcription est en attente."
       },
       "translationHotkey": {
         "title": "Raccourci de Traduction",

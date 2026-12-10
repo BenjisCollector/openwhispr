@@ -1173,6 +1173,11 @@
         "title": "Transkription nicht eingefügt",
         "wlCopyMissing": "Auf diesem Desktop können Wayland-Apps eingefügten Text nur über wl-copy lesen. Installiere wl-clipboard, um deine Diktate einzufügen.",
         "wlCopyFailed": "wl-copy konnte den Text nicht für Wayland-Apps kopieren, daher wurde er nicht eingefügt. Klicke auf „Erneut versuchen“, um es noch einmal zu versuchen."
+      },
+      "heldTranscript": {
+        "title": "Transkript gehalten",
+        "description": "Kein Textfeld zum Einfügen. Drücke {{shortcut}} in einem Textfeld, um es einzufügen.",
+        "descriptionNoShortcut": "Kein Textfeld zum Einfügen. Das Transkript wurde nicht eingefügt."
       }
     },
     "clipboard": {
@@ -3027,6 +3032,10 @@
         "policyChanged": "Die Update-Richtlinie hat sich geändert. Suchen Sie erneut nach Updates.",
         "managedBadge": "Verwaltet",
         "stagedBeforePolicy": "Ein Update wurde vor Anwendung dieser Richtlinie bereitgestellt und kann beim Beenden der App installiert werden. Wenden Sie sich an die IT, bevor Sie die App beenden oder neu starten."
+      },
+      "heldTranscriptHotkey": {
+        "title": "Gehaltenes Transkript einfügen",
+        "description": "Wenn nichts ein Transkript annehmen kann (Finder ohne Textfeld), wird es im Speicher statt in der Zwischenablage behalten. Dieses Tastenkürzel fügt es ein und funktioniert nur, solange eines gehalten wird."
       },
       "translationHotkey": {
         "title": "Übersetzungs-Hotkey",

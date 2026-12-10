@@ -1137,6 +1137,11 @@
         "title": "Transcrição não colada",
         "wlCopyMissing": "Nesta área de trabalho, os apps Wayland só conseguem ler o texto colado através do wl-copy. Instale o wl-clipboard para colar seus ditados.",
         "wlCopyFailed": "O wl-copy não conseguiu copiar o texto para os apps Wayland, por isso ele não foi colado. Clique em Tentar novamente para tentar de novo."
+      },
+      "heldTranscript": {
+        "title": "Transcrição retida",
+        "description": "Não há campo de texto para colar. Pressione {{shortcut}} em um campo de texto para colá-la.",
+        "descriptionNoShortcut": "Não há campo de texto para colar. A transcrição não foi colada."
       }
     },
     "clipboard": {
@@ -2219,6 +2224,10 @@
         "policyChanged": "A política de atualizações mudou. Verifique novamente se há atualizações.",
         "managedBadge": "Gerido",
         "stagedBeforePolicy": "Uma atualização foi preparada antes da aplicação desta política e poderá ser instalada ao fechar a aplicação. Contacte a equipa de TI antes de fechar ou reiniciar."
+      },
+      "heldTranscriptHotkey": {
+        "title": "Colar transcrição retida",
+        "description": "Quando nada pode receber uma transcrição (Finder sem campo de texto), ela fica na memória em vez da área de transferência. Este atalho a cola e só funciona enquanto houver uma retida."
       },
       "translationHotkey": {
         "title": "Atalho de Tradução",

@@ -1173,6 +1173,11 @@
         "title": "Trascrizione non incollata",
         "wlCopyMissing": "Su questo desktop, le app Wayland possono leggere il testo incollato solo tramite wl-copy. Installa wl-clipboard per incollare le tue dettature.",
         "wlCopyFailed": "wl-copy non è riuscito a copiare il testo per le app Wayland, quindi non è stato incollato. Premi Riprova per riprovare."
+      },
+      "heldTranscript": {
+        "title": "Trascrizione trattenuta",
+        "description": "Nessun campo di testo in cui incollare. Premi {{shortcut}} in un campo di testo per incollarla.",
+        "descriptionNoShortcut": "Nessun campo di testo in cui incollare. La trascrizione non è stata incollata."
       }
     },
     "clipboard": {
@@ -2255,6 +2260,10 @@
         "policyChanged": "La politica di aggiornamento è cambiata. Controlla di nuovo gli aggiornamenti.",
         "managedBadge": "Gestito",
         "stagedBeforePolicy": "Un aggiornamento è stato preparato prima dell’applicazione di questa politica e potrebbe essere installato alla chiusura dell’app. Contatta il reparto IT prima di chiudere o riavviare."
+      },
+      "heldTranscriptHotkey": {
+        "title": "Incolla trascrizione trattenuta",
+        "description": "Quando nulla può ricevere una trascrizione (Finder senza campo di testo), viene tenuta in memoria invece che negli appunti. Questa scorciatoia la incolla e funziona solo mentre ce n'è una trattenuta."
       },
       "translationHotkey": {
         "title": "Hotkey Traduzione",

@@ -25,7 +25,9 @@ const {
   net,
   session,
   powerMonitor,
+  globalShortcut,
 } = require("electron");
+const { HeldTranscript, DEFAULT_PASTE_HELD_TRANSCRIPT_HOTKEY } = require("./heldTranscript");
 const path = require("path");
 const fs = require("fs");
 const os = require("os");
@@ -988,6 +990,28 @@ function abortDisallowedRequests(handlers, snapshot, remoteStopped = false) {
 }
 
 class IPCHandlers {
+  // Built on first use so the global shortcut module is only touched once a
+  // paste has actually run.
+  _getHeldTranscript() {
+    if (!this._heldTranscript) {
+      this._heldTranscript = new HeldTranscript({
+        globalShortcut,
+        log: (message, error) => debugLogger.warn(message, { error: error?.message }, "clipboard"),
+        onPaste: async (text) => {
+          const result = await this.clipboardManager.pasteText(text, {
+            restoreClipboard: true,
+            silentAccessibilityCheck: true,
+          });
+          // Still no text field: keep it for the next press.
+          if (result?.reason === "no-text-target") this._heldTranscript.hold(text);
+        },
+      });
+      const saved = this.environmentManager?.getPasteHeldTranscriptKey?.();
+      if (saved) this._heldTranscript.setHotkey(saved);
+    }
+    return this._heldTranscript;
+  }
+
   constructor(managers) {
     this.environmentManager = managers.environmentManager;
     this.databaseManager = managers.databaseManager;
@@ -5867,6 +5891,15 @@ class IPCHandlers {
         };
       }
       const pasted = pasteResult?.pasted !== false;
+      // No text field to take it (Finder): keep it in memory for the held-transcript
+      // shortcut. A newer transcript that landed makes the held one stale.
+      const heldTranscript = this._getHeldTranscript();
+      let heldShortcut;
+      if (pasteResult?.reason === "no-text-target") {
+        if (heldTranscript.hold(textToPaste)) heldShortcut = heldTranscript.hotkey;
+      } else if (pasted) {
+        heldTranscript.clear();
+      }
       debugLogger.debug("[AutoLearn] Paste completed", {
         autoLearnEnabled: this._autoLearnEnabled,
         hasMonitor: !!this.textEditMonitor,
@@ -5896,7 +5929,24 @@ class IPCHandlers {
         success: true,
         pasted,
         ...(pasteResult?.reason ? { reason: pasteResult.reason } : {}),
+        ...(heldShortcut ? { heldShortcut } : {}),
       };
+    });
+
+    ipcMain.handle("update-paste-held-transcript-hotkey", async (_event, hotkey) => {
+      const heldTranscript = this._getHeldTranscript();
+      const previous = heldTranscript.hotkey;
+      const next = hotkey || DEFAULT_PASTE_HELD_TRANSCRIPT_HOTKEY;
+      if (!heldTranscript.setHotkey(next)) {
+        heldTranscript.setHotkey(previous);
+        return { success: false };
+      }
+      this.environmentManager.savePasteHeldTranscriptKey?.(next);
+      return { success: true };
+    });
+
+    ipcMain.handle("get-paste-held-transcript-key", async () => {
+      return this._getHeldTranscript().hotkey;
     });
 
     ipcMain.handle("check-accessibility-permission", async (_event, silent = false) => {

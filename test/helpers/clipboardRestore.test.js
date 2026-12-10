@@ -2591,7 +2591,9 @@ test("pasteMacOS leaves text on the clipboard when the keyboard layout cannot be
     /could not resolve the active keyboard layout/
   );
 
-  assert.deepEqual(spawnCalls, [{ command: "/tmp/openwhispr-fast-paste", args: [] }]);
+  assert.deepEqual(spawnCalls, [
+    { command: "/tmp/openwhispr-fast-paste", args: ["--require-text-target"] },
+  ]);
   assert.equal(fakeClipboard.text, "dictated text");
   assert.deepEqual(fakeClipboard.writes, []);
   assert.equal(restoreCalls, 0);
@@ -3075,7 +3077,8 @@ test("pasteMacOS hands nothing to the binary when the clipboard is not restored"
   const result = await manager.pasteMacOS(null, { expectedClipboardText: "dictated text" });
   await result.restoreComplete;
 
-  assert.deepEqual(calls[0].args, []);
+  // No paste session; only the Finder guard.
+  assert.deepEqual(calls[0].args, ["--require-text-target"]);
   assert.equal(calls[0].stdin, undefined);
   assert.equal(restores.length, 0);
 });
@@ -3552,4 +3555,26 @@ test("a portal whose helper closes during validation never receives a late appro
   await rejected;
   finishValidation(true);
   await new Promise((resolve) => setImmediate(resolve));
+});
+
+// Finder with no text field in focus: the binary posts nothing and a paste session
+// never touched the pasteboard, so nothing is restored or written, and the caller
+// is told to hold the transcript.
+test("pasteMacOS reports no text target without touching the clipboard", async (t) => {
+  withDarwin(t);
+  resetClipboard({ text: "previous clipboard" });
+  const calls = [];
+  const { manager, restores } = loadMacPasteManager(
+    createReadReportingSpawn(calls, { lines: ["PASTE_NO_TARGET"] })
+  );
+
+  const result = await manager.pasteMacOS(ORIGINAL, { expectedClipboardText: "dictated text" });
+  await result.restoreComplete;
+
+  assert.equal(calls[0].args.at(-1), "--require-text-target");
+  assert.equal(result.pasted, false);
+  assert.equal(result.reason, "no-text-target");
+  assert.deepEqual(restores, []);
+  assert.deepEqual(fakeClipboard.writes, []);
+  assert.equal(fakeClipboard.text, "previous clipboard");
 });

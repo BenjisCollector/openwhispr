@@ -1961,7 +1961,13 @@ declare global {
             success: true;
             pasted: boolean;
             reason?:
-              "modifiers-held" | "accessibility-missing" | "wl-copy-missing" | "wl-copy-failed";
+              | "modifiers-held"
+              | "accessibility-missing"
+              | "wl-copy-missing"
+              | "wl-copy-failed"
+              | "no-text-target";
+            /** Set when a transcript with no text field to take it is held for this shortcut. */
+            heldShortcut?: string;
           }
         | {
             success: false;
@@ -3833,6 +3839,8 @@ declare global {
       getVoiceAgentKey?: () => Promise<string>;
       updateTranslationHotkey?: (hotkey: string) => Promise<{ success: boolean; message?: string }>;
       getTranslationKey?: () => Promise<string>;
+      updatePasteHeldTranscriptHotkey?: (hotkey: string) => Promise<{ success: boolean }>;
+      getPasteHeldTranscriptKey?: () => Promise<string>;
       createAgentConversation?: (
         title: string,
         noteId?: number | null,
