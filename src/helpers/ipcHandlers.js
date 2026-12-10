@@ -18766,6 +18766,12 @@ class IPCHandlers {
       )
     );
 
+    ipcMain.handle("hold-meeting-notification", (event, held) =>
+      this.windowManager.holdMeetingNotification(
+        this.windowManager.captureMeetingNotificationOwner(event.sender),
+        Boolean(held)
+      )
+    );
     ipcMain.handle("set-meeting-notification-surface", (event, state) => {
       const owner = this.windowManager.captureMeetingNotificationOwner(event.sender);
       return this.windowManager.setMeetingNotificationSurface(owner, state);

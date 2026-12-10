@@ -341,9 +341,21 @@ class WindowManager {
 
   updateMeetingNotificationPause(owner) {
     if (owner !== this._meetingNotificationOwner) return;
-    if (owner.pointerInside || owner.mode !== "closed" || owner.responseInFlight) {
+    if (
+      owner.pointerInside ||
+      owner.mode !== "closed" ||
+      owner.responseInFlight ||
+      owner.autoStartCountdown
+    ) {
       this._notificationDismissTimer.pause();
     } else this._notificationDismissTimer.resume();
+  }
+
+  // A card counting down to an auto-start stays until the countdown ends or is cancelled.
+  holdMeetingNotification(owner, held) {
+    if (!owner) return;
+    owner.autoStartCountdown = held;
+    this.updateMeetingNotificationPause(owner);
   }
 
   setNotificationInteractivity(sender, interactive) {

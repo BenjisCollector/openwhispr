@@ -67,6 +67,8 @@ class MeetingTranscriptPanel {
   setExpanded(event, expanded) {
     if (!this.window || !isFromWindow(event, this.window)) return false;
     this.expanded = Boolean(expanded);
+    // Windows takes keys only in a focusable window; only the open panel needs them.
+    if (process.platform === "win32") this.window.setFocusable(this.expanded);
     this.window.setBounds(meetingTranscriptPanelBounds(this._workArea(), this.expanded), true);
     return true;
   }
@@ -102,6 +104,10 @@ class MeetingTranscriptPanel {
     this.displayId = screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).id;
     const win = new BrowserWindow({
       ...NOTIFICATION_WINDOW_CONFIG,
+      // The "Ask about this meeting" field types. A macOS panel stays focusable from
+      // creation (like the agent window); Linux has no setFocusable (like the meeting prompt).
+      ...(process.platform === "darwin" && { focusable: true }),
+      ...(process.platform === "linux" && { focusable: true, type: "normal" }),
       ...meetingTranscriptPanelBounds(this._workArea(), false),
     });
     this.window = win;
@@ -113,6 +119,8 @@ class MeetingTranscriptPanel {
     });
     // Like the meeting prompt: keep the transcript out of screen shares.
     win.setContentProtection(true);
+    // Links in an answer open in the browser, never in this window.
+    this.windowManager.registerExternalLinkHandlers(win, false);
     WindowPositionUtil.setupAlwaysOnTop(win);
     win.once("ready-to-show", () => {
       if (this.window === win) win.showInactive();

@@ -20,6 +20,7 @@ import { Toggle } from "../ui/toggle";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 import TranscriptionModelPicker from "../TranscriptionModelPicker";
 import SelfHostedPanel from "../SelfHostedPanel";
+import { MEETING_AUTO_START_SECONDS_CHOICES } from "../../utils/meetingAutoStart";
 import type { InferenceMode } from "../../types/electron";
 import {
   getMeetingStreamingTranscriptionProviders,
@@ -65,6 +66,45 @@ function MeetingTranscriptPanelRow() {
         onChange={setEnabled}
       />
     </SettingsRow>
+  );
+}
+
+function MeetingAutoStartRow() {
+  const { t } = useTranslation();
+  const enabled = useSettingsStore((s) => s.meetingAutoStart);
+  const setEnabled = useSettingsStore((s) => s.setMeetingAutoStart);
+  const seconds = useSettingsStore((s) => s.meetingAutoStartSeconds);
+  const setSeconds = useSettingsStore((s) => s.setMeetingAutoStartSeconds);
+
+  return (
+    <>
+      <SettingsRow
+        label={t("settings.meeting.autoStart.title")}
+        description={t("settings.meeting.autoStart.description")}
+      >
+        <Toggle
+          ariaLabel={t("settings.meeting.autoStart.title")}
+          checked={enabled}
+          onChange={setEnabled}
+        />
+      </SettingsRow>
+      {enabled && (
+        <SettingsRow label={t("settings.meeting.autoStart.countdown")}>
+          <Select value={String(seconds)} onValueChange={(value) => setSeconds(Number(value))}>
+            <SelectTrigger className="w-40" aria-label={t("settings.meeting.autoStart.countdown")}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {MEETING_AUTO_START_SECONDS_CHOICES.map((choice) => (
+                <SelectItem key={choice} value={String(choice)}>
+                  {t("settings.meeting.autoStart.seconds", { seconds: choice })}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </SettingsRow>
+      )}
+    </>
   );
 }
 
@@ -350,6 +390,7 @@ export function MeetingTranscriptionPanel() {
       )}
       <MeetingSpeakerDetectionRow />
       <MeetingTranscriptPanelRow />
+      <MeetingAutoStartRow />
       <MeetingMicChannelRow />
       <MeetingEchoCancellationRow />
     </div>

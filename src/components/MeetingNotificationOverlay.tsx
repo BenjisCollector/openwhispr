@@ -23,6 +23,7 @@ import { meetingFolderLabel } from "./meetingFolderLabel";
 import { Check, ChevronDown } from "./icons";
 import { useSettingsStore } from "../stores/settingsStore";
 import "../styles/meeting-notification.css";
+import { meetingAutoStartCountdown } from "../utils/meetingAutoStart";
 import {
   getMeetingNotificationPresentation,
   initializeMeetingNotificationOverlay,
@@ -272,7 +273,7 @@ export default function MeetingNotificationOverlay(): ReactElement {
 
   const presentation = getMeetingNotificationPresentation(data);
   const respond = useCallback(
-    async (action: string): Promise<void> => {
+    async (action: string, { autoStart = false } = {}): Promise<void> => {
       const current = dataRef.current;
       if (!current || operation.current) return;
       const op = {};
@@ -289,8 +290,13 @@ export default function MeetingNotificationOverlay(): ReactElement {
         const result = await window.electronAPI?.meetingNotificationRespond?.(
           current.detectionId,
           action,
-          context?.existingNote ? { existingNote: context.existingNote } : {}
+          {
+            ...(context?.existingNote ? { existingNote: context.existingNote } : {}),
+            ...(autoStart ? { autoStart } : {}),
+          }
         );
+        // Something began recording meanwhile: the card stays, asking as usual.
+        if (result?.success === false && result.code === "AUTO_START_SKIPPED") return;
         // A dismiss or ignore that fails leaves nothing to choose, so it never opens the picker.
         if (result?.success === true || closesCard) setIsVisible(false);
         else if (
@@ -322,6 +328,42 @@ export default function MeetingNotificationOverlay(): ReactElement {
     },
     [context, changeMode]
   );
+
+  // Opt-in auto-start: a visible countdown on the card, then the same start as its button.
+  const autoStartSeconds = useSettingsStore((s) =>
+    meetingAutoStartCountdown(data, presentation.action, s)
+  );
+  const [countdown, setCountdown] = useState<number | null>(null);
+  const countdownFor = useRef<string | null>(null);
+  const respondRef = useRef(respond);
+  respondRef.current = respond;
+  const stopCountdown = useCallback((): void => {
+    setCountdown(null);
+    void window.electronAPI?.holdMeetingNotification?.(false);
+  }, []);
+  // Once per card, after it slides in; main keeps the card up while it counts.
+  useEffect(() => {
+    if (!isVisible || !data || autoStartSeconds === null) return;
+    if (countdownFor.current === data.detectionId) return;
+    countdownFor.current = data.detectionId;
+    setCountdown(autoStartSeconds);
+    void window.electronAPI?.holdMeetingNotification?.(true);
+  }, [isVisible, data, autoStartSeconds]);
+  // Opening the folder picker or pressing a button takes over from the countdown.
+  useEffect(() => {
+    if (countdown !== null && (mode !== "closed" || busy)) stopCountdown();
+  }, [countdown, mode, busy, stopCountdown]);
+  useEffect(() => {
+    if (countdown === null) return;
+    if (countdown > 0) {
+      const timer = setTimeout(() => setCountdown((s) => (s === null ? null : s - 1)), 1000);
+      return () => clearTimeout(timer);
+    }
+    setCountdown(null);
+    void respondRef.current("start", { autoStart: true }).finally(() => {
+      void window.electronAPI?.holdMeetingNotification?.(false);
+    });
+  }, [countdown]);
 
   const dismiss = useCallback((): void => {
     void respond("dismiss");
@@ -498,6 +540,22 @@ export default function MeetingNotificationOverlay(): ReactElement {
                 : undefined
             }
             onIgnore={appToIgnore ? () => ignoreApp(appToIgnore) : undefined}
+            countdown={
+              countdown !== null ? (
+                <span className="flex items-center gap-1.5">
+                  <span>
+                    {t("meetingNotification.autoStart.countdown", { seconds: countdown })}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={stopCountdown}
+                    className="font-medium text-primary underline-offset-2 hover:underline"
+                  >
+                    {t("meetingNotification.autoStart.cancel")}
+                  </button>
+                </span>
+              ) : undefined
+            }
             closeVisible={isHovered}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}

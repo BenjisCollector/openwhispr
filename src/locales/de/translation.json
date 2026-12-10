@@ -59,6 +59,12 @@
         "title": "Live-Transkript-Tab",
         "description": "Zeigt während Aufnahmen einen Tab am Bildschirmrand, der das Live-Transkript ausklappt"
       },
+      "autoStart": {
+        "title": "Aufnahme automatisch starten, wenn ein Meeting erkannt wird",
+        "description": "Zeigt einen Countdown im Hinweis „Meeting erkannt“ und erstellt dann Notizen, sofern du nicht abbrichst",
+        "countdown": "Countdown",
+        "seconds": "{{seconds}} Sek."
+      },
       "micChannel": {
         "title": "Mikrofonkanal",
         "description": "Der Eingang des Audio-Interfaces, an dem Ihr Mikrofon angeschlossen ist. Wählen Sie Eingang 2, wenn die Notizaufnahme von einem Mikrofon am zweiten Eingang nichts hört.",
@@ -7242,6 +7248,10 @@
         "POLICY_MEETING_RECORDING_DISABLED": "Die Aufzeichnung von Besprechungen wurde von Ihrer Organisation deaktiviert.",
         "POLICY_UNRESOLVABLE": "Die Einstellungen Ihrer Organisation wurden noch nicht geladen. Versuchen Sie es gleich noch einmal."
       }
+    },
+    "autoStart": {
+      "countdown": "Notizen starten in {{seconds}} s",
+      "cancel": "Abbrechen"
     }
   },
   "providerErrors": {
@@ -7490,6 +7500,9 @@
     "open": "Live-Transkript anzeigen",
     "close": "Live-Transkript ausblenden",
     "copyAll": "Alles kopieren",
-    "copyRecent": "Letzte 2 Min. kopieren"
+    "copyRecent": "Letzte 2 Min. kopieren",
+    "jumpToLatest": "Zum Neuesten springen",
+    "askPlaceholder": "Frage zu diesem Meeting",
+    "ask": "Fragen"
   }
 }

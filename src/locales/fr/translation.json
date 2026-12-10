@@ -59,6 +59,12 @@
         "title": "Onglet de transcription en direct",
         "description": "Affiche un onglet sur le bord de l'écran pendant les enregistrements qui déploie la transcription en direct"
       },
+      "autoStart": {
+        "title": "Démarrer l’enregistrement automatiquement quand une réunion est détectée",
+        "description": "Affiche un compte à rebours sur l’alerte de réunion détectée, puis prend des notes sauf si vous annulez",
+        "countdown": "Compte à rebours",
+        "seconds": "{{seconds}} s"
+      },
       "micChannel": {
         "title": "Canal du microphone",
         "description": "L’entrée de l’interface audio sur laquelle votre microphone est branché. Choisissez Entrée 2 si l’enregistrement de notes n’entend rien d’un microphone branché sur la deuxième entrée.",
@@ -7272,6 +7278,10 @@
         "POLICY_MEETING_RECORDING_DISABLED": "L’enregistrement des réunions est désactivé par votre organisation.",
         "POLICY_UNRESOLVABLE": "Les paramètres de votre organisation ne sont pas encore chargés. Réessayez dans un instant."
       }
+    },
+    "autoStart": {
+      "countdown": "Prise de notes dans {{seconds}} s",
+      "cancel": "Annuler"
     }
   },
   "providerErrors": {
@@ -7520,6 +7530,9 @@
     "open": "Afficher la transcription en direct",
     "close": "Masquer la transcription en direct",
     "copyAll": "Tout copier",
-    "copyRecent": "Copier les 2 dernières min"
+    "copyRecent": "Copier les 2 dernières min",
+    "jumpToLatest": "Aller au plus récent",
+    "askPlaceholder": "Posez une question sur cette réunion",
+    "ask": "Demander"
   }
 }

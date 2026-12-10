@@ -59,6 +59,12 @@
         "title": "ライブ文字起こしタブ",
         "description": "録音中に画面の端にタブを表示し、ライブ文字起こしを展開します"
       },
+      "autoStart": {
+        "title": "会議を検出したら自動で録音を開始",
+        "description": "会議検出の通知にカウントダウンを表示し、キャンセルしなければメモを取り始めます",
+        "countdown": "カウントダウン",
+        "seconds": "{{seconds}} 秒"
+      },
       "micChannel": {
         "title": "マイクのチャンネル",
         "description": "オーディオインターフェースでマイクを接続している入力です。2番目の入力に接続したマイクの音をノート録音が拾わない場合は、入力 2 を選んでください。",
@@ -7242,6 +7248,10 @@
         "POLICY_MEETING_RECORDING_DISABLED": "組織によって会議の録音が無効にされています。",
         "POLICY_UNRESOLVABLE": "組織の設定がまだ読み込まれていません。しばらくしてからもう一度お試しください。"
       }
+    },
+    "autoStart": {
+      "countdown": "{{seconds}} 秒後にメモを開始",
+      "cancel": "キャンセル"
     }
   },
   "providerErrors": {
@@ -7490,6 +7500,9 @@
     "open": "ライブ文字起こしを表示",
     "close": "ライブ文字起こしを隠す",
     "copyAll": "すべてコピー",
-    "copyRecent": "直近2分をコピー"
+    "copyRecent": "直近2分をコピー",
+    "jumpToLatest": "最新へ移動",
+    "askPlaceholder": "この会議について質問",
+    "ask": "質問"
   }
 }

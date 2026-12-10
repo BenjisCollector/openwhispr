@@ -14,6 +14,8 @@ interface MeetingNotificationCardProps {
   onDismiss?: () => void;
   ignoreLabel?: string;
   onIgnore?: () => void;
+  /** The auto-start countdown and its Cancel, under the body. */
+  countdown?: ReactNode;
   /** Controls the close button's hover fade. Ignored when `onDismiss` is absent. */
   closeVisible?: boolean;
   className?: string;
@@ -38,6 +40,7 @@ export function MeetingNotificationCard({
   onDismiss,
   ignoreLabel,
   onIgnore,
+  countdown,
   closeVisible = true,
   className = "",
   onMouseEnter,
@@ -98,6 +101,9 @@ export function MeetingNotificationCard({
             >
               {ignoreLabel}
             </button>
+          )}
+          {countdown && (
+            <div className="mt-1 text-[11px] leading-tight text-secondary">{countdown}</div>
           )}
         </div>
 

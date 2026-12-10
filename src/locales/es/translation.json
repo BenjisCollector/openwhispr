@@ -59,6 +59,12 @@
         "title": "Pestaña de transcripción en vivo",
         "description": "Muestra una pestaña en el borde de la pantalla durante las grabaciones que despliega la transcripción en vivo"
       },
+      "autoStart": {
+        "title": "Empezar a grabar automáticamente al detectar una reunión",
+        "description": "Muestra una cuenta atrás en el aviso de reunión detectada y luego toma notas, salvo que canceles",
+        "countdown": "Cuenta atrás",
+        "seconds": "{{seconds}} s"
+      },
       "micChannel": {
         "title": "Canal del micrófono",
         "description": "La entrada de la interfaz de audio a la que está conectado tu micrófono. Elige Entrada 2 si la grabación de notas no oye nada de un micrófono conectado a la segunda entrada.",
@@ -7266,6 +7272,10 @@
         "POLICY_MEETING_RECORDING_DISABLED": "Tu organización ha desactivado la grabación de reuniones.",
         "POLICY_UNRESOLVABLE": "La configuración de tu organización aún no se ha cargado. Inténtalo de nuevo en un momento."
       }
+    },
+    "autoStart": {
+      "countdown": "Tomando notas en {{seconds}} s",
+      "cancel": "Cancelar"
     }
   },
   "providerErrors": {
@@ -7514,6 +7524,9 @@
     "open": "Mostrar transcripción en directo",
     "close": "Ocultar transcripción en directo",
     "copyAll": "Copiar todo",
-    "copyRecent": "Copiar últimos 2 min"
+    "copyRecent": "Copiar últimos 2 min",
+    "jumpToLatest": "Ir a lo más reciente",
+    "askPlaceholder": "Pregunta sobre esta reunión",
+    "ask": "Preguntar"
   }
 }

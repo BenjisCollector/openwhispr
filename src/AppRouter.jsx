@@ -2,7 +2,6 @@ import React, { Suspense, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import App from "./App.jsx";
 import MeetingNotificationOverlay from "./components/MeetingNotificationOverlay.tsx";
-import MeetingTranscriptPanel from "./components/MeetingTranscriptPanel.tsx";
 import { PermissionGuideOverlay } from "./components/onboarding/PermissionGuideOverlay";
 import ReauthenticationScreen from "./components/ReauthenticationScreen.tsx";
 import BackgroundModelDownloadTray from "./components/onboarding/BackgroundModelDownloadTray.tsx";
@@ -35,6 +34,8 @@ const isOnboardingInProgress = () =>
 const ControlPanel = React.lazy(() => import("./components/ControlPanel.tsx"));
 const OnboardingFlow = React.lazy(() => import("./components/OnboardingFlow.tsx"));
 const AgentWindow = React.lazy(() => import("./components/agent/AgentWindow.tsx"));
+// Lazy like the agent window: it carries the chat pipeline for "Ask about this meeting".
+const MeetingTranscriptPanel = React.lazy(() => import("./components/MeetingTranscriptPanel.tsx"));
 
 export default function AppRouter() {
   useTheme();
@@ -83,7 +84,11 @@ export default function AppRouter() {
   }
 
   if (params.includes("meeting-transcript-panel=true")) {
-    return <MeetingTranscriptPanel />;
+    return (
+      <Suspense fallback={null}>
+        <MeetingTranscriptPanel />
+      </Suspense>
+    );
   }
 
   // Before MainApp: it reports the onboarding state, which only the dictation

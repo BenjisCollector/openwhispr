@@ -294,7 +294,8 @@ export type MeetingError =
   | "POLICY_MEETING_RECORDING_DISABLED"
   | "POLICY_EXTERNAL_ATTENDEES"
   | "POLICY_ATTENDEES_UNVERIFIABLE"
-  | "POLICY_UNRESOLVABLE";
+  | "POLICY_UNRESOLVABLE"
+  | "AUTO_START_SKIPPED";
 
 export type MeetingResult<T> =
   | { success: true; value: T }
@@ -4583,6 +4584,7 @@ declare global {
       onMeetingNotificationFolderCreated: (
         callback: (hint: { folderId: number }) => void
       ) => () => void;
+      holdMeetingNotification?: (held: boolean) => Promise<void>;
       setMeetingNotificationSurface: (
         state: MeetingSurfaceState
       ) => Promise<MeetingResult<{ width: number; height: number; maxHeight: number }>>;
@@ -4605,6 +4607,8 @@ declare global {
         action: string,
         options?: {
           existingNote?: Pick<MeetingExistingNote, "noteId" | "spaceId" | "folderId">;
+          /** The card's countdown started it, so it never takes over a running recording. */
+          autoStart?: boolean;
         }
       ) => Promise<MeetingResult<null>>;
       confirmMeetingNoteNavigation: (

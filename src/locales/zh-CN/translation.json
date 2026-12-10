@@ -59,6 +59,12 @@
         "title": "实时转录标签",
         "description": "录音时在屏幕边缘显示一个标签，可展开实时转录"
       },
+      "autoStart": {
+        "title": "检测到会议时自动开始录制",
+        "description": "在“检测到会议”提示上显示倒计时，若不取消则开始记录笔记",
+        "countdown": "倒计时",
+        "seconds": "{{seconds}} 秒"
+      },
       "micChannel": {
         "title": "麦克风声道",
         "description": "麦克风在音频接口上插入的输入口。如果笔记录音听不到接在第二个输入口的麦克风，请选择输入 2。",
@@ -7242,6 +7248,10 @@
         "POLICY_MEETING_RECORDING_DISABLED": "您的组织已禁用会议录音。",
         "POLICY_UNRESOLVABLE": "您所在组织的设置尚未加载完成。请稍后再试。"
       }
+    },
+    "autoStart": {
+      "countdown": "{{seconds}} 秒后开始记录",
+      "cancel": "取消"
     }
   },
   "providerErrors": {
@@ -7490,6 +7500,9 @@
     "open": "显示实时转录",
     "close": "隐藏实时转录",
     "copyAll": "全部复制",
-    "copyRecent": "复制最近 2 分钟"
+    "copyRecent": "复制最近 2 分钟",
+    "jumpToLatest": "跳到最新",
+    "askPlaceholder": "询问有关此会议的问题",
+    "ask": "提问"
   }
 }

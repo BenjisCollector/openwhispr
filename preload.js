@@ -1759,6 +1759,7 @@ contextBridge.exposeInMainWorld("electronAPI", {
     "meeting-notification-folder-created",
     (callback) => (_event, data) => callback(data)
   ),
+  holdMeetingNotification: (held) => ipcRenderer.invoke("hold-meeting-notification", held),
   setMeetingNotificationSurface: (state) =>
     ipcRenderer.invoke("set-meeting-notification-surface", state),
   onMeetingNotificationSurfaceClosed: registerListener(

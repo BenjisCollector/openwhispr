@@ -124,6 +124,7 @@ import {
 import type { EnterpriseSetupMode } from "../types/enterpriseIdentity";
 import { bindInferenceRouteSetupMode, getManagedScopeResolution } from "./enterpriseIdentityStore";
 import { syncAfterLocalWrite } from "../services/syncAfterLocalWrite";
+import { clampMeetingAutoStartSeconds } from "../utils/meetingAutoStart";
 
 let _ReasoningService: typeof import("../services/ReasoningService").default | null = null;
 
@@ -602,6 +603,7 @@ const BOOLEAN_SETTINGS = new Set([
   "meetingProcessDetection",
   "speakerDiarizationEnabled",
   "meetingTranscriptPanelEnabled",
+  "meetingAutoStart",
   "dictationSileroEnabled",
   "noteRecordingSileroEnabled",
   "meetingSileroEnabled",
@@ -638,6 +640,7 @@ const ARRAY_SETTINGS = new Set([
 
 const NUMERIC_SETTINGS = new Set([
   "micWarmHoldSeconds",
+  "meetingAutoStartSeconds",
   "meetingMicChannel",
   "audioRetentionDays",
   "transcriptRetentionDays",
@@ -1254,6 +1257,8 @@ export interface SettingsState
   meetingProcessDetection: boolean;
   speakerDiarizationEnabled: boolean;
   meetingTranscriptPanelEnabled: boolean;
+  meetingAutoStart: boolean;
+  meetingAutoStartSeconds: number;
   dictationSileroEnabled: boolean;
   noteRecordingSileroEnabled: boolean;
   meetingSileroEnabled: boolean;
@@ -1607,6 +1612,8 @@ export interface SettingsState
   setAppleCalendarConnected: (value: boolean) => void;
   setMeetingProcessDetection: (value: boolean) => void;
   setMeetingTranscriptPanelEnabled: (value: boolean) => void;
+  setMeetingAutoStart: (value: boolean) => void;
+  setMeetingAutoStartSeconds: (value: number) => void;
   setSpeakerDiarizationEnabled: (value: boolean) => void;
   setDictationSileroEnabled: (value: boolean) => void;
   setNoteRecordingSileroEnabled: (value: boolean) => void;
@@ -2095,6 +2102,9 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
   meetingProcessDetection: readBoolean("meetingProcessDetection", true),
   speakerDiarizationEnabled: readBoolean("speakerDiarizationEnabled", true),
   meetingTranscriptPanelEnabled: readBoolean("meetingTranscriptPanelEnabled", true),
+  // Off by default: a detected meeting only records after a visible countdown.
+  meetingAutoStart: readBoolean("meetingAutoStart", false),
+  meetingAutoStartSeconds: clampMeetingAutoStartSeconds(readNumber("meetingAutoStartSeconds", 10)),
   // Off by default: VAD on pause-heavy dictations can strip the speech and make
   // Whisper hallucinate the dictionary prompt as the transcript (#1454).
   dictationSileroEnabled: readBoolean("dictationSileroEnabled", false),
@@ -2958,6 +2968,9 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
   setAppleCalendarConnected: createBooleanSetter("appleCalendarConnected"),
   setMeetingProcessDetection: createNotificationPreferenceSetter("meetingProcessDetection"),
   setMeetingTranscriptPanelEnabled: createBooleanSetter("meetingTranscriptPanelEnabled"),
+  setMeetingAutoStart: createBooleanSetter("meetingAutoStart"),
+  setMeetingAutoStartSeconds: (value: number) =>
+    createNumberSetter("meetingAutoStartSeconds")(clampMeetingAutoStartSeconds(value)),
   setSpeakerDiarizationEnabled: (value: boolean) => {
     if (isBrowser) localStorage.setItem("speakerDiarizationEnabled", String(value));
     useSettingsStore.setState({ speakerDiarizationEnabled: value });
@@ -5032,6 +5045,8 @@ export async function initializeSettings(): Promise<void> {
         value = snapMicWarmHold(parsed);
       } else if (key === "meetingMicChannel") {
         value = snapMeetingMicChannel(parsed);
+      } else if (key === "meetingAutoStartSeconds") {
+        value = clampMeetingAutoStartSeconds(parsed);
       } else {
         value = parsed;
       }

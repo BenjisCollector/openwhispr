@@ -59,6 +59,12 @@
         "title": "即時逐字稿標籤",
         "description": "錄音時在螢幕邊緣顯示一個標籤，可展開即時逐字稿"
       },
+      "autoStart": {
+        "title": "偵測到會議時自動開始錄製",
+        "description": "在「偵測到會議」提示上顯示倒數，若不取消則開始記錄筆記",
+        "countdown": "倒數",
+        "seconds": "{{seconds}} 秒"
+      },
       "micChannel": {
         "title": "麥克風聲道",
         "description": "麥克風在音訊介面上插入的輸入孔。如果筆記錄音聽不到接在第二個輸入孔的麥克風，請選擇輸入 2。",
@@ -7242,6 +7248,10 @@
         "POLICY_MEETING_RECORDING_DISABLED": "您的組織已停用會議錄音。",
         "POLICY_UNRESOLVABLE": "貴組織的設定尚未載入完成。請稍後再試。"
       }
+    },
+    "autoStart": {
+      "countdown": "{{seconds}} 秒後開始記錄",
+      "cancel": "取消"
     }
   },
   "providerErrors": {
@@ -7490,6 +7500,9 @@
     "open": "顯示即時逐字稿",
     "close": "隱藏即時逐字稿",
     "copyAll": "全部複製",
-    "copyRecent": "複製最近 2 分鐘"
+    "copyRecent": "複製最近 2 分鐘",
+    "jumpToLatest": "跳到最新",
+    "askPlaceholder": "詢問有關此會議的問題",
+    "ask": "提問"
   }
 }

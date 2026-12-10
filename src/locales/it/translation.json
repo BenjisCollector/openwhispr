@@ -59,6 +59,12 @@
         "title": "Scheda trascrizione dal vivo",
         "description": "Mostra una scheda sul bordo dello schermo durante le registrazioni che apre la trascrizione dal vivo"
       },
+      "autoStart": {
+        "title": "Avvia la registrazione automaticamente quando viene rilevata una riunione",
+        "description": "Mostra un conto alla rovescia sull’avviso di riunione rilevata, poi prende appunti a meno che tu non annulli",
+        "countdown": "Conto alla rovescia",
+        "seconds": "{{seconds}} s"
+      },
       "micChannel": {
         "title": "Canale del microfono",
         "description": "L’ingresso dell’interfaccia audio a cui è collegato il microfono. Scegli Ingresso 2 se Registrazione note non sente nulla da un microfono sul secondo ingresso.",
@@ -7266,6 +7272,10 @@
         "POLICY_MEETING_RECORDING_DISABLED": "La registrazione delle riunioni è disattivata dalla tua organizzazione.",
         "POLICY_UNRESOLVABLE": "Le impostazioni della tua organizzazione non sono ancora state caricate. Riprova tra un momento."
       }
+    },
+    "autoStart": {
+      "countdown": "Appunti tra {{seconds}} s",
+      "cancel": "Annulla"
     }
   },
   "providerErrors": {
@@ -7514,6 +7524,9 @@
     "open": "Mostra trascrizione dal vivo",
     "close": "Nascondi trascrizione dal vivo",
     "copyAll": "Copia tutto",
-    "copyRecent": "Copia ultimi 2 min"
+    "copyRecent": "Copia ultimi 2 min",
+    "jumpToLatest": "Vai al più recente",
+    "askPlaceholder": "Chiedi su questa riunione",
+    "ask": "Chiedi"
   }
 }

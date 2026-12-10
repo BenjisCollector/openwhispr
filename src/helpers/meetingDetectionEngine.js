@@ -634,6 +634,14 @@ class MeetingDetectionEngine {
   }
 
   async _startNotification(owner, action, options) {
+    // A countdown never takes over a recording or a dictation that began after
+    // the card appeared; the card stays for the user to decide.
+    if (
+      options.autoStart &&
+      (this._recordingSession || this._meetingModeActive || this._userRecording)
+    ) {
+      return { success: false, code: "AUTO_START_SKIPPED" };
+    }
     if (action === "join") this.openNotificationJoinUrl(owner);
     const db = this.databaseManager;
     const context = () =>

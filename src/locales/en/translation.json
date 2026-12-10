@@ -59,6 +59,12 @@
         "title": "Live transcript tab",
         "description": "Show a tab on the screen edge during recordings that slides out the live transcript"
       },
+      "autoStart": {
+        "title": "Start recording automatically when a meeting is detected",
+        "description": "Shows a countdown on the Meeting detected prompt, then takes notes unless you cancel",
+        "countdown": "Countdown",
+        "seconds": "{{seconds}} sec"
+      },
       "micChannel": {
         "title": "Microphone channel",
         "description": "The input your microphone is plugged into on an audio interface. Pick Input 2 if Note Recording hears nothing from a mic on the interface's second input.",
@@ -7242,6 +7248,10 @@
         "POLICY_MEETING_RECORDING_DISABLED": "Meeting recording is disabled by your organization.",
         "POLICY_UNRESOLVABLE": "Your organization's settings haven't loaded yet. Try again in a moment."
       }
+    },
+    "autoStart": {
+      "countdown": "Taking notes in {{seconds}} s",
+      "cancel": "Cancel"
     }
   },
   "providerErrors": {
@@ -7490,6 +7500,9 @@
     "open": "Show live transcript",
     "close": "Hide live transcript",
     "copyAll": "Copy all",
-    "copyRecent": "Copy last 2 min"
+    "copyRecent": "Copy last 2 min",
+    "jumpToLatest": "Jump to latest",
+    "askPlaceholder": "Ask about this meeting",
+    "ask": "Ask"
   }
 }

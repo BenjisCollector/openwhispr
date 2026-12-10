@@ -59,6 +59,12 @@
         "title": "Aba de transcrição ao vivo",
         "description": "Mostra uma aba na borda da tela durante as gravações que abre a transcrição ao vivo"
       },
+      "autoStart": {
+        "title": "Começar a gravar automaticamente quando uma reunião for detectada",
+        "description": "Mostra uma contagem regressiva no aviso de reunião detectada e depois faz anotações, a menos que você cancele",
+        "countdown": "Contagem regressiva",
+        "seconds": "{{seconds}} s"
+      },
       "micChannel": {
         "title": "Canal do microfone",
         "description": "A entrada da interface de áudio onde seu microfone está conectado. Escolha Entrada 2 se a Gravação de notas não ouvir nada de um microfone na segunda entrada.",
@@ -7272,6 +7278,10 @@
         "POLICY_MEETING_RECORDING_DISABLED": "A gravação de reuniões foi desativada pela sua organização.",
         "POLICY_UNRESOLVABLE": "As configurações da sua organização ainda não foram carregadas. Tente novamente em instantes."
       }
+    },
+    "autoStart": {
+      "countdown": "Anotações em {{seconds}} s",
+      "cancel": "Cancelar"
     }
   },
   "providerErrors": {
@@ -7520,6 +7530,9 @@
     "open": "Mostrar transcrição ao vivo",
     "close": "Ocultar transcrição ao vivo",
     "copyAll": "Copiar tudo",
-    "copyRecent": "Copiar últimos 2 min"
+    "copyRecent": "Copiar últimos 2 min",
+    "jumpToLatest": "Ir para o mais recente",
+    "askPlaceholder": "Pergunte sobre esta reunião",
+    "ask": "Perguntar"
   }
 }
