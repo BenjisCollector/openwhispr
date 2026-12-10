@@ -2315,7 +2315,7 @@
       },
       "heldTranscriptHotkey": {
         "title": "Pegar transcripción retenida",
-        "description": "Cuando nada puede recibir una transcripción (Finder sin campo de texto), se guarda en memoria en lugar del portapapeles. Este atajo la pega y solo funciona mientras haya una retenida."
+        "description": "Vuelve a pegar tu última transcripción desde la memoria, sin usar el portapapeles. Mientras haya una transcripción guardada, este atajo se usa en todas partes, incluida la Terminal."
       },
       "translationHotkey": {
         "title": "Atajo de Traducción",

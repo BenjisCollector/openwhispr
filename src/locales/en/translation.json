@@ -3034,8 +3034,8 @@
         "stagedBeforePolicy": "An update was staged before this policy applied and may install when the app quits. Contact IT before quitting or restarting."
       },
       "heldTranscriptHotkey": {
-        "title": "Paste Held Transcript",
-        "description": "When nothing can take a transcript (Finder with no text field), it is kept in memory instead of the clipboard. This shortcut pastes it, and only works while one is held."
+        "title": "Paste Last Transcript",
+        "description": "Pastes your latest transcript again, from memory, without using the clipboard. While a transcript is held this shortcut is taken over everywhere, including Terminal."
       },
       "translationHotkey": {
         "title": "Translation Hotkey",

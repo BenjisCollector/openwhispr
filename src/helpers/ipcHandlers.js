@@ -998,12 +998,10 @@ class IPCHandlers {
         globalShortcut,
         log: (message, error) => debugLogger.warn(message, { error: error?.message }, "clipboard"),
         onPaste: async (text) => {
-          const result = await this.clipboardManager.pasteText(text, {
+          await this.clipboardManager.pasteText(text, {
             restoreClipboard: true,
             silentAccessibilityCheck: true,
           });
-          // Still no text field: keep it for the next press.
-          if (result?.reason === "no-text-target") this._heldTranscript.hold(text);
         },
       });
       const saved = this.environmentManager?.getPasteHeldTranscriptKey?.();
@@ -5891,14 +5889,12 @@ class IPCHandlers {
         };
       }
       const pasted = pasteResult?.pasted !== false;
-      // No text field to take it (Finder): keep it in memory for the held-transcript
-      // shortcut. A newer transcript that landed makes the held one stale.
       const heldTranscript = this._getHeldTranscript();
       let heldShortcut;
-      if (pasteResult?.reason === "no-text-target") {
-        if (heldTranscript.hold(textToPaste)) heldShortcut = heldTranscript.hotkey;
-      } else if (pasted) {
-        heldTranscript.clear();
+      // Every transcript becomes the held one, pasted or not, so Control+V can paste
+      // it again; the toast hint is only for the Finder case.
+      if (heldTranscript.hold(textToPaste) && pasteResult?.reason === "no-text-target") {
+        heldShortcut = heldTranscript.hotkey;
       }
       debugLogger.debug("[AutoLearn] Paste completed", {
         autoLearnEnabled: this._autoLearnEnabled,

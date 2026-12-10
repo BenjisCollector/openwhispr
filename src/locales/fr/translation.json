@@ -3041,7 +3041,7 @@
       },
       "heldTranscriptHotkey": {
         "title": "Coller la transcription en attente",
-        "description": "Quand rien ne peut recevoir une transcription (Finder sans champ de texte), elle est gardée en mémoire au lieu du presse-papiers. Ce raccourci la colle et ne fonctionne que tant qu'une transcription est en attente."
+        "description": "Colle à nouveau votre dernière transcription depuis la mémoire, sans utiliser le presse-papiers. Tant qu'une transcription est conservée, ce raccourci est utilisé partout, y compris dans le Terminal."
       },
       "translationHotkey": {
         "title": "Raccourci de Traduction",

@@ -29,7 +29,7 @@ function setup(t, options = {}) {
   return { held, globalShortcut, pasted };
 }
 
-test("Control+V is registered only while a transcript is held", async (t) => {
+test("Control+V is registered once a transcript is held", async (t) => {
   const { held, globalShortcut, pasted } = setup(t);
   assert.equal(globalShortcut.registered.size, 0);
 
@@ -40,9 +40,18 @@ test("Control+V is registered only while a transcript is held", async (t) => {
   assert.equal(globalShortcut.registered.size, 1, "a newer hold replaces, never stacks");
 
   await globalShortcut.registered.get("Control+V")();
-  assert.deepEqual(pasted, ["second"]);
-  assert.equal(held.isHolding(), false);
-  assert.equal(globalShortcut.registered.size, 0, "one use, then Control+V is the app's again");
+  await globalShortcut.registered.get("Control+V")();
+  assert.deepEqual(pasted, ["second", "second"], "reusable, like a clipboard");
+  assert.equal(held.isHolding(), true);
+});
+
+test("with no lifetime the transcript stays held", (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const globalShortcut = fakeShortcuts();
+  const held = new HeldTranscript({ globalShortcut, ttlMs: null, onPaste: async () => {} });
+  held.hold("text");
+  t.mock.timers.tick(24 * 60 * 60 * 1000);
+  assert.equal(held.isHolding(), true);
 });
 
 test("a held transcript expires and frees the shortcut", (t) => {

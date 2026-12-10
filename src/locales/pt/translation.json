@@ -2227,7 +2227,7 @@
       },
       "heldTranscriptHotkey": {
         "title": "Colar transcrição retida",
-        "description": "Quando nada pode receber uma transcrição (Finder sem campo de texto), ela fica na memória em vez da área de transferência. Este atalho a cola e só funciona enquanto houver uma retida."
+        "description": "Cola novamente a sua última transcrição a partir da memória, sem usar a área de transferência. Enquanto houver uma transcrição guardada, este atalho é usado em todo o lado, incluindo o Terminal."
       },
       "translationHotkey": {
         "title": "Atalho de Tradução",

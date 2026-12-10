@@ -1,12 +1,12 @@
-// A second clipboard for dictation: a transcript that had nowhere to go (Finder in
-// front, no text field) is kept here, in memory only, instead of on the system
-// clipboard. Its shortcut (Control+V by default) is registered only while a
-// transcript is held, so Control+V keeps its usual meaning (Terminal's quoted
-// insert, Emacs-style page down) the rest of the time.
+// A second clipboard for dictation: the latest transcript is kept here, in memory
+// only, instead of on the system clipboard, and its shortcut (Control+V by
+// default) pastes it again as often as needed. The shortcut is registered once a
+// transcript is held, so from then on Control+V no longer reaches the focused app
+// (Terminal's quoted insert, Emacs-style page down).
 
 const DEFAULT_PASTE_HELD_TRANSCRIPT_HOTKEY = "Control+V";
-// ponytail: fixed lifetime; make it a setting if five minutes proves wrong.
-const HELD_TRANSCRIPT_TTL_MS = 5 * 60 * 1000;
+// null = held until the next transcript replaces it.
+const HELD_TRANSCRIPT_TTL_MS = null;
 
 class HeldTranscript {
   constructor({ globalShortcut, onPaste, ttlMs = HELD_TRANSCRIPT_TTL_MS, log = () => {} }) {
@@ -25,8 +25,11 @@ class HeldTranscript {
     if (typeof text !== "string" || !text) return false;
     this.text = text;
     clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.clear(), this.ttlMs);
-    this.timer.unref?.();
+    this.timer = null;
+    if (this.ttlMs) {
+      this.timer = setTimeout(() => this.clear(), this.ttlMs);
+      this.timer.unref?.();
+    }
     return this._register();
   }
 
@@ -49,11 +52,9 @@ class HeldTranscript {
     return this.text === null ? true : this._register();
   }
 
-  // One use per hold: Control+V goes back to the focused app right after.
+  // Reusable like a clipboard: the transcript stays held after a paste.
   async _fire() {
-    const text = this.text;
-    this.clear();
-    if (text) await this.onPaste(text);
+    if (this.text) await this.onPaste(this.text);
   }
 
   _register() {

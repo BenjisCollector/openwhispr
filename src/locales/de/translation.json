@@ -3035,7 +3035,7 @@
       },
       "heldTranscriptHotkey": {
         "title": "Gehaltenes Transkript einfügen",
-        "description": "Wenn nichts ein Transkript annehmen kann (Finder ohne Textfeld), wird es im Speicher statt in der Zwischenablage behalten. Dieses Tastenkürzel fügt es ein und funktioniert nur, solange eines gehalten wird."
+        "description": "Fügt dein letztes Transkript erneut aus dem Speicher ein, ohne die Zwischenablage zu nutzen. Solange ein Transkript gehalten wird, gilt dieser Kurzbefehl überall, auch im Terminal."
       },
       "translationHotkey": {
         "title": "Übersetzungs-Hotkey",

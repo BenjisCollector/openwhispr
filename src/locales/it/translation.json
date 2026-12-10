@@ -2263,7 +2263,7 @@
       },
       "heldTranscriptHotkey": {
         "title": "Incolla trascrizione trattenuta",
-        "description": "Quando nulla può ricevere una trascrizione (Finder senza campo di testo), viene tenuta in memoria invece che negli appunti. Questa scorciatoia la incolla e funziona solo mentre ce n'è una trattenuta."
+        "description": "Incolla di nuovo l'ultima trascrizione dalla memoria, senza usare gli appunti. Finché una trascrizione è conservata, questa scorciatoia vale ovunque, anche nel Terminale."
       },
       "translationHotkey": {
         "title": "Hotkey Traduzione",
